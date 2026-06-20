@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeySwitch - โปรแกรมแก้ลืมเปลี่ยนภาษาคีย์บอร์ด (ไทย - อังกฤษ)</title>
+    <meta name="description" content="เครื่องมือแก้ไขข้อความที่พิมพ์ผิดภาษาเพราะลืมสลับแป้นพิมพ์คีย์บอร์ดไทย-อังกฤษ แปลงข้อความให้อ่านออกได้ทันที">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">⌨️</span>
+                <h1>KeySwitch</h1>
+            </div>
+            <p class="subtitle">แก้ลืมเปลี่ยนภาษาคีย์บอร์ด แปลงข้อความที่พิมพ์ผิดให้อ่านออกทันที</p>
+        </header>
+
+        <main class="main-card">
+            <!-- Mode Selector Switches -->
+            <div class="mode-selector-wrapper">
+                <div class="mode-selector">
+                    <button id="btn-mode-auto" class="mode-btn active" data-mode="auto">
+                        <span class="mode-icon">⚡</span> ตรวจจับอัตโนมัติ
+                    </button>
+                    <button id="btn-mode-en-th" class="mode-btn" data-mode="en-th">
+                        EN → TH (พิมพ์ไทยลืมเปลี่ยนเป็นไทย)
+                    </button>
+                    <button id="btn-mode-th-en" class="mode-btn" data-mode="th-en">
+                        TH → EN (พิมพ์อังกฤษลืมเปลี่ยนเป็นอังกฤษ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Section -->
+            <div class="editor-grid">
+                <!-- Input Panel -->
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📥 พิมพ์หรือวางข้อความที่นี่</span>
+                        <span id="detected-badge" class="badge">ตรวจจับ: อัตโนมัติ</span>
+                    </div>
+                    <textarea id="input-text" placeholder="ตัวอย่าง: gv'gd (จะแปลงเป็น เดี๋ยว) หรือ พ้ถา (จะแปลงเป็น hello)..." autofocus></textarea>
+                    <div class="panel-footer">
+                        <span id="char-count" class="counter">0 ตัวอักษร</span>
+                        <button id="btn-clear" class="btn btn-secondary">ล้างข้อความ</button>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📤 ข้อความที่แก้ไขแล้ว</span>
+                        <span id="conversion-direction-badge" class="badge badge-accent">พร้อมแปลง</span>
+                    </div>
+                    <textarea id="output-text" placeholder="ผลลัพธ์จะปรากฏที่นี่..." readonly></textarea>
+                    <div class="panel-footer">
+                        <button id="btn-copy" class="btn btn-primary">
+                            <span class="btn-icon">📋</span> คัดลอกข้อความ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Virtual Keyboard Visualization -->
+            <div class="keyboard-section">
+                <h3>ผังคีย์บอร์ดจำลอง (Kedmanee / QWERTY)</h3>
+                <div class="keyboard-info">
+                    <span class="info-item"><span class="color-dot th-dot"></span> ภาษาไทย (เกษมณี)</span>
+                    <span class="info-item"><span class="color-dot en-dot"></span> ภาษาอังกฤษ (QWERTY)</span>
+                </div>
+                <div id="virtual-keyboard" class="virtual-keyboard">
+                    <!-- Keyboard rows will be generated dynamically by JS -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>ออกแบบและพัฒนาด้วย ❤️ เพื่อความสะดวกในการพิมพ์ภาษาไทย-อังกฤษ</p>
+            <p class="copyright">&copy; 2026 KeySwitch. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">คัดลอกข้อความลงคลิปบอร์ดแล้ว!</div>
+
+    <script src="index.js"></script>
+</body>
+</html>
