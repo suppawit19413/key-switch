@@ -18,9 +18,31 @@
 
     <div class="container">
         <header>
-            <div class="logo">
-                <span class="logo-icon">⌨️</span>
-                <h1>KeySwitch</h1>
+            <div class="header-top">
+                <div class="logo">
+                    <span class="logo-icon">⌨️</span>
+                    <h1>KeySwitch</h1>
+                </div>
+                <!-- Day/Night Custom Theme Toggle mimicking the image -->
+                <div class="theme-toggle-wrapper">
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-checkbox" checked>
+                        <div class="switch-slider">
+                            <div class="switch-knob">
+                                <div class="crater crater-1"></div>
+                                <div class="crater crater-2"></div>
+                                <div class="crater crater-3"></div>
+                            </div>
+                            <div class="decorations">
+                                <span class="star star-1">★</span>
+                                <span class="star star-2">✦</span>
+                                <span class="star star-3">✦</span>
+                                <span class="cloud cloud-1">☁️</span>
+                                <span class="cloud cloud-2">☁️</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
             </div>
             <p class="subtitle">แก้ลืมเปลี่ยนภาษาคีย์บอร์ด แปลงข้อความที่พิมพ์ผิดให้อ่านออกทันที</p>
         </header>
@@ -68,18 +90,6 @@
                             <span class="btn-icon">📋</span> คัดลอกข้อความ
                         </button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Custom Virtual Keyboard Visualization -->
-            <div class="keyboard-section">
-                <h3>ผังคีย์บอร์ดจำลอง (Kedmanee / QWERTY)</h3>
-                <div class="keyboard-info">
-                    <span class="info-item"><span class="color-dot th-dot"></span> ภาษาไทย (เกษมณี)</span>
-                    <span class="info-item"><span class="color-dot en-dot"></span> ภาษาอังกฤษ (QWERTY)</span>
-                </div>
-                <div id="virtual-keyboard" class="virtual-keyboard">
-                    <!-- Keyboard rows will be generated dynamically by JS -->
                 </div>
             </div>
         </main>
